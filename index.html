@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación · Encuentro Anual 2026 · Girls Code</title>
+  <link rel="icon" type="image/png" href="img/logo-girls-code.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta de marca Girls Code */
+      --magenta: #CA00CA;
+      --violeta: #5D0F85;
+      --amarillo: #DDDD37;
+      --degrade: linear-gradient(90deg, var(--magenta), var(--violeta));
+
+      --bg: #ffffff;
+      --bg-soft: #faf5fc;
+      --line: #ecdff2;
+      --text: #2a0f3a;
+      --muted: #6e5a7c;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { line-height: 1.12; color: var(--violeta); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Corazón de marca, coloreable con CSS */
+    .heart {
+      display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -0.125em;
+      fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round;
+    }
+
+    /* Etiqueta tipo código: <agenda/> */
+    .tag {
+      display: inline-block; font-weight: 600; font-size: 14px;
+      color: var(--magenta); letter-spacing: .02em; margin-bottom: 10px;
+    }
+    .tag::before { content: "<"; }
+    .tag::after  { content: " />"; }
+
+    /* Resaltado amarillo tipo marcador */
+    .mark {
+      background: linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%);
+      padding: 0 .08em;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 40px 0 88px;
+      background: var(--bg-soft);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hero::before {
+      width: 640px; height: 640px; right: -200px; top: -260px;
+      background: radial-gradient(circle, rgba(202,0,202,.20), transparent 65%);
+    }
+    .hero::after {
+      width: 520px; height: 520px; left: -220px; bottom: -280px;
+      background: radial-gradient(circle, rgba(93,15,133,.16), transparent 65%);
+    }
+    .hero .wrap { position: relative; z-index: 1; max-width: 1200px; }
+    .logo { display: block; width: 150px; height: auto; margin-bottom: 48px; }
+    .hero-grid {
+      display: grid; align-items: center;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      grid-template-areas: "text media" "count media";
+      column-gap: 64px;
+    }
+    .hero-text { grid-area: text; }
+    .hero-media { grid-area: media; position: relative; isolation: isolate; }
+    .hero .countdown { grid-area: count; align-self: start; }
+
+    /* Tarjeta con degradé detrás del carrusel */
+    .hero-media .carousel::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--degrade); border-radius: calc(var(--radius) + 6px);
+      transform: rotate(3.5deg) translate(14px, 10px);
+      opacity: .9;
+    }
+    .hero-media .carousel { box-shadow: 0 24px 60px rgba(93,15,133,.25); border-radius: var(--radius); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amarillo); color: var(--violeta);
+      font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .12em;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .eyebrow .heart { font-size: 14px; }
+    .hero h1 {
+      font-size: clamp(42px, 7.5vw, 80px); font-weight: 800; font-style: italic;
+      letter-spacing: -.02em; max-width: 12ch;
+    }
+    .grad {
+      background: var(--degrade);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      padding-right: .08em;
+    }
+    .hero p.lead { font-size: 19px; color: var(--muted); max-width: 54ch; margin-top: 20px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 30px; font-weight: 500; }
+    .meta div { display: flex; align-items: center; gap: 8px; }
+    .meta svg { width: 20px; height: 20px; stroke: var(--magenta); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+      color: #fff; background: var(--degrade); border: 0;
+      padding: 15px 30px; border-radius: 999px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(202,0,202,.3); }
+    .btn:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+    .hero .btn { margin-top: 38px; }
+
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin-top: 52px; max-width: 520px;
+    }
+    .countdown div {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px 8px; text-align: center;
+      box-shadow: 0 4px 14px rgba(93,15,133,.06);
+    }
+    .countdown strong {
+      display: block; font-size: 30px; font-weight: 700; color: var(--violeta);
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+
+    /* SECCIONES */
+    section { padding: 88px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    section h2 { font-size: clamp(30px, 4vw, 40px); font-weight: 800; font-style: italic; margin-bottom: 8px; }
+    section .sub { color: var(--muted); margin-bottom: 40px; max-width: 60ch; }
+
+    /* Agenda */
+    .agenda { list-style: none; }
+    .agenda li {
+      display: grid; grid-template-columns: 96px 1fr; gap: 24px;
+      padding: 22px 0; border-top: 1px solid var(--line);
+    }
+    .agenda li:last-child { border-bottom: 1px solid var(--line); }
+    .agenda time {
+      display: flex; align-items: center; gap: 8px; height: fit-content;
+      font-weight: 700; color: var(--magenta); font-variant-numeric: tabular-nums;
+    }
+    .agenda time .heart { font-size: 13px; }
+    .agenda h3 { font-size: 18px; font-weight: 600; color: var(--text); }
+    .agenda p { color: var(--muted); font-size: 15px; }
+
+    /* Lugar */
+    .venue { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .map {
+      aspect-ratio: 4/3; border-radius: var(--radius); border: 1px solid var(--line);
+      overflow: hidden; background: var(--bg-soft);
+      box-shadow: 0 10px 30px rgba(93,15,133,.10);
+    }
+    .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .venue .btn { margin-top: 28px; }
+    .venue .btn svg { width: 18px; height: 18px; stroke: currentColor; }
+    .venue dl { display: grid; gap: 18px; }
+    .venue dt { color: var(--magenta); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+    .venue dd { font-size: 17px; }
+
+    /* CARRUSEL (en la portada) */
+    .carousel { position: relative; }
+    .track {
+      display: flex; gap: 16px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      border-radius: var(--radius);
+      scrollbar-width: none;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .slide {
+      position: relative; flex: 0 0 100%; scroll-snap-align: center;
+      margin: 0; border-radius: var(--radius); overflow: hidden;
+      aspect-ratio: 4 / 5; background: var(--line);
+    }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 64px 22px 20px;
+      background: linear-gradient(transparent, rgba(42,15,58,.85));
+      color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .slide figcaption strong { font-size: 17px; font-weight: 700; }
+    .slide figcaption span {
+      font-size: 13px; font-weight: 700; color: var(--violeta);
+      background: var(--amarillo); padding: 2px 10px; border-radius: 999px;
+    }
+    .nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+      background: #fff; color: var(--violeta);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(42,15,58,.2);
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav:hover { background: var(--magenta); color: #fff; }
+    .nav:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+    .nav svg { width: 22px; height: 22px; }
+    .nav.prev { left: 16px; }
+    .nav.next { right: 16px; }
+    .dots { position: relative; display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+    .dots button {
+      width: 10px; height: 10px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+      background: #d9c6e3; transition: width .25s ease, background .25s ease;
+    }
+    .dots button[aria-current="true"] { width: 30px; background: var(--degrade); }
+    .dots button:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+    /* ESLOGAN */
+    .slogan {
+      position: relative; overflow: hidden; text-align: center;
+      background: var(--bg-soft); padding: 112px 0;
+    }
+    .slogan::before {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 760px; height: 760px; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(202,0,202,.14), transparent 62%);
+      pointer-events: none;
+    }
+    .slogan .wrap { position: relative; }
+    .slogan .heart {
+      display: block; font-size: 44px; color: var(--magenta); margin: 0 auto 20px;
+      animation: beat 1.6s ease-in-out infinite;
+    }
+    .slogan p {
+      font-size: clamp(36px, 6.5vw, 72px); font-weight: 800; font-style: italic;
+      letter-spacing: -.02em; line-height: 1.1; color: var(--violeta);
+      max-width: 16ch; margin: 0 auto;
+    }
+    @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.96); } 45% { transform: scale(1.08); } }
+
+    footer { background: var(--violeta); color: #f1e6f7; padding: 44px 0; font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer .heart { color: var(--amarillo); vertical-align: -2px; }
+    footer a { color: #fff; font-weight: 600; text-decoration-color: var(--amarillo); text-underline-offset: 3px; }
+    footer a:hover { color: var(--amarillo); }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "text" "media" "count";
+      }
+      .hero-media { margin-top: 48px; max-width: 560px; }
+      .hero-media .carousel::before { transform: rotate(2.5deg) translate(8px, 6px); }
+      .slide { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 720px) {
+      .venue { grid-template-columns: 1fr; }
+      .agenda li { grid-template-columns: 76px 1fr; gap: 14px; }
+      .countdown strong { font-size: 24px; }
+      .nav { width: 40px; height: 40px; }
+      .nav.prev { left: 10px; } .nav.next { right: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html, .track { scroll-behavior: auto; }
+      .slogan .heart { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/logo-girls-code.png" alt="Girls Code" width="438" height="361" />
+      <div class="hero-grid">
+      <div class="hero-text">
+      <p class="eyebrow"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg> Estás invitada</p>
+      <h1>Encuentro Anual <span class="grad">2026</span></h1>
+      <p class="lead">Una jornada para celebrar a nuestra comunidad, repasar el año y presentar <span class="mark">todo lo que viene</span>. Vení a compartir, aprender y conectar.</p>
+
+      <div class="meta">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Sábado 12 de diciembre, 2026
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          20:00 – 23:00 h
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-6.5 8-13a8 8 0 1 0-16 0c0 6.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          La Escondida – Boggiani, Asunción
+        </div>
+      </div>
+
+      <a class="btn" href="#agenda">Ver la agenda</a>
+      </div>
+
+      <div class="hero-media">
+        <div class="carousel" aria-roledescription="carrusel" aria-label="Fotos de encuentros anteriores de Girls Code">
+          <div class="track" id="track" tabindex="0">
+            <figure class="slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <img src="img/26-panel-creadoras-tech-02.webp" alt="Equipo y panelistas de Creadoras Tech posando juntas con el cartel del evento" width="1200" height="1600" style="object-position: 50% 40%" />
+              <figcaption><strong>El equipo de Creadoras Tech</strong><span>2026</span></figcaption>
+            </figure>
+            <figure class="slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <img src="img/26-startup-wknd-woman-03.webp" alt="Foto grupal de participantes del Startup Weekend Women celebrando con los brazos en alto" width="1600" height="1037" loading="lazy" style="object-position: 55% 50%" />
+              <figcaption><strong>Startup Weekend Women</strong><span>2026</span></figcaption>
+            </figure>
+            <figure class="slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <img src="img/26-panel-creadoras-tech-01.webp" alt="Panelistas conversando frente al público en el panel Creadoras Tech" width="1600" height="1200" loading="lazy" style="object-position: 48% 50%" />
+              <figcaption><strong>Panel Creadoras Tech</strong><span>2026</span></figcaption>
+            </figure>
+            <figure class="slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <img src="img/25-taller-penguin-01.webp" alt="Participantes programando con sus laptops durante un taller de Girls Code con Penguin Academy" width="1600" height="1200" loading="lazy" style="object-position: 35% 50%" />
+              <figcaption><strong>Taller con Penguin Academy</strong><span>2025</span></figcaption>
+            </figure>
+          </div>
+
+          <button class="nav prev" type="button" aria-label="Foto anterior" data-dir="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="nav next" type="button" aria-label="Foto siguiente" data-dir="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="dots" id="dots" role="group" aria-label="Elegir foto"></div>
+      </div>
+
+      <div class="countdown" aria-label="Cuenta regresiva">
+        <div><strong id="d">--</strong><small>Días</small></div>
+        <div><strong id="h">--</strong><small>Horas</small></div>
+        <div><strong id="m">--</strong><small>Min</small></div>
+        <div><strong id="s">--</strong><small>Seg</small></div>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="agenda">
+    <div class="wrap">
+      <span class="tag">agenda</span>
+      <h2>Así va a ser la noche</h2>
+      <p class="sub">Cinco momentos para encontrarnos.</p>
+      <ol class="agenda">
+        <li><time><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>20:00</time><div><h3>Acreditación y bienvenida</h3><p>Café, registro y networking.</p></div></li>
+        <li><time><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>20:30</time><div><h3>Apertura</h3><p>Palabras del equipo de Girls Code.</p></div></li>
+        <li><time><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>20:45</time><div><h3>Nuestro año en números</h3><p>Talleres, paneles, becas y reconocimientos a la comunidad.</p></div></li>
+        <li><time><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>21:30</time><div><h3>Lo que viene en 2027</h3><p>Nuevos programas, alianzas y lanzamientos.</p></div></li>
+        <li><time><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>22:00</time><div><h3>Brindis y cierre</h3><p>Música, fotos y mucha conversación.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="lugar">
+    <div class="wrap venue">
+      <div>
+        <span class="tag">lugar</span>
+        <h2>Dónde nos vemos</h2>
+        <p class="sub">Un espacio cómodo y fácil de llegar.</p>
+        <dl>
+          <div><dt>Lugar</dt><dd>La Escondida – Boggiani</dd></div>
+          <div><dt>Dirección</dt><dd>Av. Dr. Guido Boggiani esq., Asunción 001418</dd></div>
+          <div><dt>Estacionamiento</dt><dd>Disponible en la zona</dd></div>
+          <div><dt>Dress code</dt><dd>Casual</dd></div>
+        </dl>
+        <a class="btn" href="https://maps.app.goo.gl/5TW7LNvnDHuGxvHU8" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-6.5 8-13a8 8 0 1 0-16 0c0 6.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+      <div class="map">
+        <iframe
+          src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s-25.3115425,-57.5650062!6i17!3m1!1ses!5m1!1ses"
+          title="Mapa: La Escondida – Boggiani, Asunción"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="slogan" aria-label="Eslogan">
+    <div class="wrap">
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg>
+      <p>Ellas crean si <span class="grad">creemos en ellas</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>¿Dudas? Escribinos a <a href="https://wa.me/595984162619" target="_blank" rel="noopener">+595 984 162 619</a></span>
+      <span>Hecho con <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8.5-5.3-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6-8.5 11.3-8.5 11.3z"/></svg> por Girls Code</span>
+    </div>
+  </footer>
+
+  <script>
+    // Cuenta regresiva
+    const target = new Date("2026-12-12T20:00:00-03:00").getTime();
+    const pad = n => String(n).padStart(2, "0");
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("d").textContent = Math.floor(diff / 864e5);
+      document.getElementById("h").textContent = pad(Math.floor(diff / 36e5) % 24);
+      document.getElementById("m").textContent = pad(Math.floor(diff / 6e4) % 60);
+      document.getElementById("s").textContent = pad(Math.floor(diff / 1e3) % 60);
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Carrusel
+    (() => {
+      const track = document.getElementById("track");
+      const slides = [...track.children];
+      const dotsBox = document.getElementById("dots");
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let current = 0, timer = null;
+
+      const dots = slides.map((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", `Ir a la foto ${i + 1}`);
+        b.addEventListener("click", () => { goTo(i); stop(); });
+        dotsBox.append(b);
+        return b;
+      });
+
+      function goTo(i) {
+        current = (i + slides.length) % slides.length;
+        track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft });
+      }
+      function sync() {
+        current = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === current));
+      }
+      track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+
+      document.querySelectorAll(".carousel .nav").forEach(btn =>
+        btn.addEventListener("click", () => { goTo(current + Number(btn.dataset.dir)); stop(); })
+      );
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); stop(); }
+        if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(current - 1); stop(); }
+      });
+
+      // Avance automático: se pausa al pasar el mouse, al enfocar o al tocar
+      function start() { if (!reduceMotion && !timer) timer = setInterval(() => goTo(current + 1), 5000); }
+      function stop()  { clearInterval(timer); timer = null; }
+      const carousel = track.closest(".carousel");
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      carousel.addEventListener("focusin", stop);
+      track.addEventListener("touchstart", stop, { passive: true });
+
+      sync(); start();
+    })();
+
+  </script>
+</body>
+</html>
